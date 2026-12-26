@@ -25,6 +25,12 @@ Both canvases have a foundation board with a title, product intent, and three pi
 
 These are concept/foundation boards, not completed production screens or component libraries. Text and layout need a visual pass before treating the boards as final.
 
+## Figma
+
+- File: [Open Design Studio — Foundations](https://www.figma.com/design/WUU9zG4o27HXOvIgbAAV6F)
+- State: blank file created; design-system population is blocked until the Figma MCP Starter-plan tool-call limit resets or the plan is upgraded.
+- Do not treat the blank file as a completed design system.
+
 ## Tool boundaries
 
 - **MagicPath:** editable canvas exploration and potential code-component builds. Current account reports no MagicPath build credits/subscription balance; canvas editing is available under the external-agent quota.
