@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Coin It! foundation concept</title>
+  <desc id="desc">An original dimensional gold and violet coin with concentric rings and a central interlocking mark.</desc>
+  <defs>
+    <radialGradient id="field" cx="35%" cy="25%" r="80%"><stop stop-color="#4b347e"/><stop offset=".58" stop-color="#211832"/><stop offset="1" stop-color="#090914"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b2"/><stop offset=".34" stop-color="#f4c66a"/><stop offset=".7" stop-color="#b77b35"/><stop offset="1" stop-color="#ffe6a0"/></linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d0b8ff"/><stop offset=".5" stop-color="#9b78ff"/><stop offset="1" stop-color="#4e2b91"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <circle cx="320" cy="320" r="292" fill="url(#field)"/>
+  <circle cx="320" cy="320" r="230" fill="#9b78ff" opacity=".15" filter="url(#glow)"/>
+  <circle cx="320" cy="320" r="218" fill="#171226" stroke="url(#gold)" stroke-width="18"/>
+  <circle cx="320" cy="320" r="188" fill="none" stroke="url(#violet)" stroke-width="8"/>
+  <circle cx="320" cy="320" r="164" fill="none" stroke="#f4c66a" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 12"/>
+  <path d="M220 254c0-27 22-49 49-49h102c27 0 49 22 49 49v132c0 27-22 49-49 49H269c-27 0-49-22-49-49V254Z" fill="#211936" stroke="url(#gold)" stroke-width="10"/>
+  <path d="M264 276h112l-56 88-56-88Z" fill="url(#violet)"/>
+  <path d="M264 364h112" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="320" cy="236" r="12" fill="#fff0b2"/>
+  <text x="320" y="486" fill="#f5e4b7" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="8" text-anchor="middle">COIN IT!</text>
+</svg>
