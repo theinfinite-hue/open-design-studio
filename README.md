@@ -8,15 +8,18 @@ This repository is the durable source of truth for original design assets, reusa
 
 - **Design editor:** [OpenPencil](https://openpencil.dev/)
 - **Project source:** [open-pencil/open-pencil](https://github.com/open-pencil/open-pencil)
+- **Live exploration:** [MagicPath workspaces](integrations/WORKSPACES.md)
+- **Asset generation ledger:** [OpenArt pipeline](integrations/ASSET_PIPELINE.md)
 - **License:** OpenPencil editor and core packages are MIT-licensed; see the upstream project for component-specific terms.
 - **Formats:** Prefer editable SVG, JSON, CSS, and native OpenPencil documents. Keep exports reproducible from source.
 
 ## Repository map
 
-- `foundations/` — shared tokens and cross-project design primitives.
-- `coin-it/` — Coin It! identity, coin systems, templates, and interaction concepts.
-- `artflow-infinite/` — ArtFlow Infinite living-core identity, motion, and visual systems.
-- `provenance/` — asset origins, licenses, modifications, and verification records.
+- foundations/ — shared tokens and cross-project design primitives.
+- coin-it/ — Coin It! identity, coin systems, templates, and interaction concepts.
+- artflow-infinite/ — ArtFlow Infinite living-core identity, motion, and visual systems.
+- provenance/ — asset origins, licenses, modifications, and verification records.
+- integrations/ — links and operational records for connected design/asset tools.
 
 ## Working standard
 
