@@ -1,0 +1,20 @@
+:root {
+  color-scheme: dark;
+  --ods-ink: #090914;
+  --ods-surface: #151426;
+  --ods-surface-raised: #211d38;
+  --ods-text: #f5f1ff;
+  --ods-muted: #a8a2bc;
+  --ods-line: #39334f;
+  --ods-violet: #9b78ff;
+  --ods-gold: #f4c66a;
+  --ods-cyan: #79e7e5;
+  --ods-living-mint: #8dffd2;
+  --ods-radius-sm: 8px;
+  --ods-radius-md: 16px;
+  --ods-radius-lg: 28px;
+  --ods-motion-quick: 140ms;
+  --ods-motion-standard: 260ms;
+  --ods-motion-slow: 520ms;
+  --ods-organic-ease: cubic-bezier(.2, .75, .25, 1);
+}
