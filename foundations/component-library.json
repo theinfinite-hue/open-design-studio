@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "name": "Open Design Studio Component Library",
+  "version": "1.0.0",
+  "format": "portable-json",
+  "editor": "OpenPencil",
+  "principles": [
+    "Components describe reusable design intent; they do not imply app implementation.",
+    "Shared structure is allowed; product-specific visual identities remain distinct.",
+    "Use semantic states and accessible contrast rather than color alone.",
+    "Motion must communicate state or spatial relationships and respect reduced-motion preferences."
+  ],
+  "shared": {
+    "surface": {
+      "description": "Layered container for grouped content.",
+      "variants": ["base", "raised", "glass"],
+      "properties": ["background", "border", "radius", "elevation", "padding"],
+      "states": ["default", "focused", "disabled"]
+    },
+    "action": {
+      "description": "Primary, secondary, and quiet action control.",
+      "variants": ["primary", "secondary", "quiet", "destructive"],
+      "sizes": ["compact", "regular", "large"],
+      "states": ["default", "hover", "pressed", "focused", "disabled", "loading"],
+      "accessibility": ["visible label or accessible name", "visible keyboard focus", "44px minimum touch target where practical"]
+    },
+    "icon_action": {
+      "description": "Icon-only action with a required accessible name.",
+      "sizes": ["compact", "regular", "large"],
+      "states": ["default", "hover", "pressed", "focused", "disabled"],
+      "accessibility": ["accessible name required", "44px minimum touch target where practical"]
+    },
+    "status": {
+      "description": "Compact status indicator; never communicate meaning through color alone.",
+      "variants": ["neutral", "success", "warning", "critical", "informational"],
+      "properties": ["label", "icon", "tone"]
+    },
+    "app_tile": {
+      "description": "Launcher destination tile with icon, name, and optional status.",
+      "properties": ["icon", "label", "subtitle", "badge", "destination"],
+      "states": ["default", "focused", "pressed", "selected", "disabled"]
+    },
+    "information_card": {
+      "description": "Expandable content card for notes, detail, or contextual information.",
+      "variants": ["compact", "standard", "expanded"],
+      "properties": ["title", "body", "actions", "metadata"],
+      "states": ["collapsed", "expanded", "loading", "error"]
+    }
+  },
+  "coin_it": {
+    "identity": {
+      "palette": ["#090914", "#151426", "#211D38", "#F4C66A", "#9B78FF", "#F5F1FF"],
+      "materials": ["brushed-gold", "violet-enamel", "dark-alloy", "translucent-glass"],
+      "lighting": "controlled metallic highlights with readable dark surfaces"
+    },
+    "components": {
+      "coin_object": {
+        "description": "Persistent circular interactive object; primary identity anchor.",
+        "variants": ["floating", "docked", "selected", "forging-preview"],
+        "layers": ["outer-rim", "material-face", "identity-mark", "optional-detail-ring", "shadow-and-light"],
+        "states": ["idle", "hovered", "focused", "pressed", "expanded", "disabled"],
+        "motion": ["subtle-idle-float", "press-depth", "expand-to-card", "settle"],
+        "constraints": ["keep circular silhouette", "preserve readable central mark", "do not imply gambling mechanics"]
+      },
+      "coin_forge": {
+        "description": "Creation preview for composing and saving a coin design.",
+        "stages": ["select-template", "compose", "material-preview", "inspect", "save"],
+        "states": ["editing", "previewing", "saving", "saved", "error"]
+      },
+      "coin_detail_card": {
+        "description": "Theme-matched information surface associated with a coin.",
+        "variants": ["peek", "expanded"],
+        "transitions": ["coin-to-card", "card-to-coin"],
+        "accessibility": ["provide explicit close action", "support keyboard and touch operation"]
+      }
+    }
+  },
+  "artflow_infinite": {
+    "identity": {
+      "palette": ["#080B18", "#101A2C", "#193B43", "#8DFFD2", "#79E7E5", "#F5F1FF"],
+      "materials": ["bioluminescent-light", "soft-atmospheric-glass", "deep-night"],
+      "lighting": "luminous nucleus with restrained aura and legible surrounding controls"
+    },
+    "components": {
+      "living_core": {
+        "description": "Living visual anchor with a bright nucleus and four harmonic axes.",
+        "layers": ["nucleus", "aura", "four-axes", "orbital-paths", "ambient-particles"],
+        "states": ["resting", "breathing", "attentive", "active", "low-energy"],
+        "motion": ["breathing", "orbit-drift", "micro-tremor", "morphology-transition"],
+        "constraints": ["preserve nucleus legibility", "avoid motion without semantic purpose", "reduce or stop motion when requested"]
+      },
+      "harmonic_node": {
+        "description": "Four-axis node for representing a focused interaction or system state.",
+        "layers": ["bright-center", "vertical-axis", "horizontal-axis", "optional-orbit"],
+        "states": ["dormant", "active", "resonant", "muted"]
+      },
+      "organism_power": {
+        "description": "Energy indicator represented as organism vitality and scale, with a numeric or textual equivalent.",
+        "states": ["full", "steady", "low", "charging", "unknown"],
+        "accessibility": ["never rely on size or color alone", "expose a text or numeric equivalent"]
+      }
+    }
+  },
+  "motion": {
+    "presets": {
+      "quick": {"duration_ms": 140, "purpose": "small feedback"},
+      "standard": {"duration_ms": 260, "purpose": "state transition"},
+      "slow": {"duration_ms": 520, "purpose": "spatial transformation"},
+      "organic": {"duration_ms": 720, "purpose": "ambient living-form movement"}
+    },
+    "reduced_motion": {
+      "rule": "Replace continuous or spatial motion with immediate state changes or short opacity transitions.",
+      "disable": ["ambient orbit", "idle float", "continuous particle drift"]
+    }
+  },
+  "status": "design specification; not yet imported into an OpenPencil native document"
+}
