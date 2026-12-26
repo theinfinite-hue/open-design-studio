@@ -1,0 +1,44 @@
+{
+  "name": "Open Design Studio Foundations",
+  "version": "1.0.0",
+  "description": "Portable shared primitives; product-specific systems remain separate.",
+  "color": {
+    "ink": "#090914",
+    "surface": "#151426",
+    "surfaceRaised": "#211D38",
+    "text": "#F5F1FF",
+    "muted": "#A8A2BC",
+    "line": "#39334F",
+    "accentViolet": "#9B78FF",
+    "accentGold": "#F4C66A",
+    "accentCyan": "#79E7E5",
+    "livingMint": "#8DFFD2"
+  },
+  "radius": {
+    "small": 8,
+    "medium": 16,
+    "large": 28,
+    "pill": 999
+  },
+  "space": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "6": 24,
+    "8": 32,
+    "12": 48,
+    "16": 64
+  },
+  "motion": {
+    "quickMs": 140,
+    "standardMs": 260,
+    "slowMs": 520,
+    "organicEase": [0.2, 0.75, 0.25, 1]
+  },
+  "notes": [
+    "These are starter primitives, not a mandate to make both products look alike.",
+    "Coin It! owns its gold/violet dimensional coin language.",
+    "ArtFlow Infinite owns its bioluminescent living-core language."
+  ]
+}
