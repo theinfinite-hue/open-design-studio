@@ -36,6 +36,17 @@
       "source_url": null,
       "created": "2026-12-25",
       "status": "concept"
+    },
+    {
+      "id": "foundation.component-library",
+      "path": "foundations/component-library.json",
+      "kind": "component-specification",
+      "origin": "original",
+      "creator": "theinfinite-hue",
+      "license": "MIT",
+      "source_url": null,
+      "created": "2026-12-25",
+      "status": "specified"
     }
   ]
 }
