@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">ArtFlow Infinite living core concept</title>
+  <desc id="desc">A luminous mint nucleus surrounded by four harmonic axes and organic orbital paths.</desc>
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#193b43"/><stop offset=".55" stop-color="#101a2c"/><stop offset="1" stop-color="#080b18"/></radialGradient>
+    <radialGradient id="core"><stop stop-color="#ffffff"/><stop offset=".22" stop-color="#c8fff0"/><stop offset=".58" stop-color="#8dffd2"/><stop offset="1" stop-color="#32a995"/></radialGradient>
+    <filter id="aura"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <circle cx="320" cy="320" r="300" fill="url(#bg)"/>
+  <circle cx="320" cy="320" r="112" fill="#8dffd2" opacity=".22" filter="url(#aura)"/>
+  <g fill="none" stroke="#8dffd2" stroke-linecap="round">
+    <ellipse cx="320" cy="320" rx="226" ry="92" stroke-width="3" opacity=".65" transform="rotate(35 320 320)"/>
+    <ellipse cx="320" cy="320" rx="226" ry="92" stroke-width="3" opacity=".45" transform="rotate(-35 320 320)"/>
+    <path d="M320 72V568M72 320H568" stroke-width="2" opacity=".42"/>
+    <path d="M320 112l-18 30m18-30 18 30M320 528l-18-30m18 30 18-30M112 320l30-18m-30 18 30 18M528 320l-30-18m30 18-30 18" stroke-width="5"/>
+  </g>
+  <circle cx="320" cy="320" r="74" fill="#8dffd2" opacity=".18" filter="url(#aura)"/>
+  <circle cx="320" cy="320" r="48" fill="url(#core)"/>
+  <circle cx="304" cy="302" r="12" fill="#fff" opacity=".9"/>
+  <g fill="#8dffd2"><circle cx="320" cy="94" r="7"/><circle cx="546" cy="320" r="7"/><circle cx="320" cy="546" r="7"/><circle cx="94" cy="320" r="7"/></g>
+</svg>
