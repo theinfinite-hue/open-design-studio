@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "repository": "theinfinite-hue/open-design-studio",
+  "workspace": "OpenPencil",
+  "policy": "../ASSET_POLICY.md",
+  "assets": [
+    {
+      "id": "foundation.design-tokens",
+      "path": "foundations/design-tokens.json",
+      "kind": "design-system",
+      "origin": "original",
+      "creator": "theinfinite-hue",
+      "license": "MIT",
+      "source_url": null,
+      "created": "2026-12-25",
+      "status": "initial"
+    },
+    {
+      "id": "coin-it.foundation-mark",
+      "path": "coin-it/assets/coin-it-foundation.svg",
+      "kind": "vector-concept",
+      "origin": "original",
+      "creator": "theinfinite-hue",
+      "license": "MIT",
+      "source_url": null,
+      "created": "2026-12-25",
+      "status": "concept"
+    },
+    {
+      "id": "artflow-infinite.living-core",
+      "path": "artflow-infinite/assets/artflow-living-core.svg",
+      "kind": "vector-concept",
+      "origin": "original",
+      "creator": "theinfinite-hue",
+      "license": "MIT",
+      "source_url": null,
+      "created": "2026-12-25",
+      "status": "concept"
+    }
+  ]
+}
