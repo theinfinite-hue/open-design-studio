@@ -1,12 +1,13 @@
 import json
 import sys
 import tempfile
+import os
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from validate_assets import _safe_repo_path, load_json, validate_svg
+from validate_assets import _safe_repo_path, load_json, resolve_asset_path, validate_svg
 
 
 class PathValidationTests(unittest.TestCase):
@@ -17,6 +18,13 @@ class PathValidationTests(unittest.TestCase):
 
     def test_accepts_repository_relative_path(self):
         self.assertEqual(_safe_repo_path("assets/icon.svg").as_posix(), "assets/icon.svg")
+
+    def test_rejects_symlink_escape(self):
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            (root / "linked").symlink_to(outside, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                resolve_asset_path(root, "linked/secret.json")
 
 
 class JsonValidationTests(unittest.TestCase):
@@ -44,6 +52,10 @@ class SvgValidationTests(unittest.TestCase):
         errors = self._validate(markup)
         self.assertTrue(any("script" in error for error in errors))
         self.assertTrue(any("external href" in error for error in errors))
+
+    def test_rejects_svg_without_accessible_title(self):
+        markup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle r="4"/></svg>'
+        self.assertTrue(any("accessible title" in error for error in self._validate(markup)))
 
     def test_rejects_duplicate_svg_ids(self):
         markup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><g id="same"/><g id="same"/></svg>'
