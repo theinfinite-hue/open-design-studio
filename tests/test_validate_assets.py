@@ -1,0 +1,47 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from validate_assets import _safe_repo_path, load_json, validate_svg
+
+
+class PathValidationTests(unittest.TestCase):
+    def test_rejects_parent_traversal_and_absolute_paths(self):
+        for value in ("../secret", "/tmp/file", "assets/../../secret"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                _safe_repo_path(value)
+
+    def test_accepts_repository_relative_path(self):
+        self.assertEqual(_safe_repo_path("assets/icon.svg").as_posix(), "assets/icon.svg")
+
+
+class JsonValidationTests(unittest.TestCase):
+    def test_rejects_duplicate_keys(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "duplicate.json"
+            path.write_text('{"version": 1, "version": 2}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_json(path)
+
+
+class SvgValidationTests(unittest.TestCase):
+    def _validate(self, markup):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "asset.svg"
+            path.write_text(markup, encoding="utf-8")
+            return validate_svg(path)
+
+    def test_accepts_well_formed_svg_with_viewbox(self):
+        markup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>Mark</title></svg>'
+        self.assertEqual(self._validate(markup), [])
+
+    def test_rejects_script_and_external_reference(self):
+        markup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><script/><image href="https://example.com/x.png"/></svg>'
+        errors = self._validate(markup)
+        self.assertTrue(any("script" in error for error in errors))
+        self.assertTrue(any("external href" in error for error in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()
