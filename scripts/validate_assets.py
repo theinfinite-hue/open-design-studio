@@ -34,6 +34,20 @@ def _safe_repo_path(value: str) -> PurePosixPath:
     return path
 
 
+def resolve_asset_path(root: Path, value: str) -> Path:
+    relative = _safe_repo_path(value)
+    resolved_root = root.resolve()
+    candidate = root
+    for part in relative.parts:
+        candidate = candidate / part
+        if candidate.is_symlink():
+            raise ValueError(f"symlink asset paths are not allowed: {value!r}")
+    resolved = candidate.resolve(strict=False)
+    if not resolved.is_relative_to(resolved_root):
+        raise ValueError(f"asset path escapes repository root: {value!r}")
+    return candidate
+
+
 def validate_svg(path: Path) -> list[str]:
     errors: list[str] = []
     try:
@@ -45,9 +59,13 @@ def validate_svg(path: Path) -> list[str]:
         errors.append(f"{path}: root element must be SVG")
     if not root.attrib.get("viewBox"):
         errors.append(f"{path}: viewBox is required")
+    if not any(child.tag.rsplit("}", 1)[-1].lower() == "title" for child in root):
+        errors.append(f"{path}: accessible title element is required")
 
     ids: set[str] = set()
     for element in root.iter():
+        if element.tag.rsplit("}", 1)[-1].lower() == "style" and re.search(r"@import|url\\(\\s*['\\"]?(?:https?:|//)", element.text or "", re.I):
+            errors.append(f"{path}: external CSS resources are not allowed")
         if element.tag.rsplit("}", 1)[-1].lower() in {"script", "foreignobject"}:
             errors.append(f"{path}: disallowed element <{element.tag.rsplit('}', 1)[-1]}>")
         element_id = element.attrib.get("id")
@@ -113,8 +131,7 @@ def validate_repository(root: Path) -> list[str]:
                     asset_path = asset.get("path")
                     if isinstance(asset_path, str):
                         try:
-                            safe_path = _safe_repo_path(asset_path)
-                            target = root.joinpath(*safe_path.parts)
+                            target = resolve_asset_path(root, asset_path)
                             if not target.is_file():
                                 errors.append(f"{prefix}: referenced asset does not exist: {asset_path}")
                             elif target.suffix.lower() == ".svg":
