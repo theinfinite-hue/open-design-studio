@@ -45,6 +45,11 @@ class SvgValidationTests(unittest.TestCase):
         self.assertTrue(any("script" in error for error in errors))
         self.assertTrue(any("external href" in error for error in errors))
 
+    def test_rejects_duplicate_svg_ids(self):
+        markup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><g id="same"/><g id="same"/></svg>'
+        errors = self._validate(markup)
+        self.assertTrue(any("duplicate element id" in error for error in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
