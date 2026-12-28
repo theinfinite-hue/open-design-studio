@@ -70,7 +70,6 @@ def validate_svg(path: Path) -> list[str]:
             or re.search(r"url\\(\\s*//", style_text)
         ):
             errors.append(f"{path}: external CSS resources are not allowed")
-            errors.append(f"{path}: external CSS resources are not allowed")
         if element.tag.rsplit("}", 1)[-1].lower() in {"script", "foreignobject"}:
             errors.append(f"{path}: disallowed element <{element.tag.rsplit('}', 1)[-1]}>")
         element_id = element.attrib.get("id")
