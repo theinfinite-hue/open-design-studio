@@ -63,5 +63,25 @@ class SvgValidationTests(unittest.TestCase):
         self.assertTrue(any("duplicate element id" in error for error in errors))
 
 
+    def test_accepts_safe_local_style_block(self):
+        markup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>Mark</title><style>.shape { fill: #fff; }</style></svg>'
+        self.assertEqual(self._validate(markup), [])
+
+    def test_rejects_protocol_relative_style_url(self):
+        markup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>Mark</title><style>.shape { fill: url(//example.com/p.svg); }</style></svg>'
+        errors = self._validate(markup)
+        self.assertTrue(any("external CSS resources" in error for error in errors))
+
+    def test_rejects_invalid_viewbox_contents(self):
+        for view_box in ("nonsense", "0 0 -10 10", "0 0 10", "0 0 10 0"):
+            with self.subTest(view_box=view_box):
+                markup = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}"><title>Mark</title></svg>'
+                self.assertTrue(any("viewBox must contain four numbers" in error for error in self._validate(markup)))
+
+    def test_rejects_empty_accessible_title(self):
+        markup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>   </title></svg>'
+        self.assertTrue(any("non-empty text" in error for error in self._validate(markup)))
+
+
 if __name__ == "__main__":
     unittest.main()
