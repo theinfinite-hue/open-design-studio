@@ -1,0 +1,38 @@
+name: Design asset validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "foundations/**"
+      - "provenance/**"
+      - "artflow-infinite/assets/**"
+      - "coin-it/assets/**"
+      - "tests/**"
+      - "scripts/**"
+      - ".github/workflows/validate-assets.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "foundations/**"
+      - "provenance/**"
+      - "artflow-infinite/assets/**"
+      - "coin-it/assets/**"
+      - "tests/**"
+      - "scripts/**"
+      - ".github/workflows/validate-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate provenance and source assets
+        run: python3 scripts/validate_assets.py
+      - name: Run validator regression tests
+        run: python3 -m unittest discover -s tests -v
