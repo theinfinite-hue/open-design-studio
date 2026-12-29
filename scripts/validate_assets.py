@@ -57,17 +57,26 @@ def validate_svg(path: Path) -> list[str]:
 
     if root.tag != "{http://www.w3.org/2000/svg}svg":
         errors.append(f"{path}: root element must be SVG")
-    if not root.attrib.get("viewBox"):
+    view_box = root.attrib.get("viewBox")
+    if not view_box:
         errors.append(f"{path}: viewBox is required")
-    if not any(child.tag.rsplit("}", 1)[-1].lower() == "title" for child in root):
-        errors.append(f"{path}: accessible title element is required")
+    else:
+        try:
+            values = [float(part) for part in re.split(r"[\\s,]+", view_box.strip())]
+            if len(values) != 4 or values[2] <= 0 or values[3] <= 0:
+                raise ValueError
+        except ValueError:
+            errors.append(f"{path}: viewBox must contain four numbers with positive width and height")
+    titles = [child for child in root if child.tag.rsplit("}", 1)[-1].lower() == "title"]
+    if not any((title.text or "").strip() for title in titles):
+        errors.append(f"{path}: accessible title element with non-empty text is required")
 
     ids: set[str] = set()
     for element in root.iter():
-        style_text = (element.text or "").lower()
+        style_text = "".join(element.itertext()).lower()
         if element.tag.rsplit("}", 1)[-1].lower() == "style" and (
             "@import" in style_text or "http://" in style_text or "https://" in style_text
-            or re.search(r"url\\(\\s*//", style_text)
+            or "url(//" in style_text
         ):
             errors.append(f"{path}: external CSS resources are not allowed")
         if element.tag.rsplit("}", 1)[-1].lower() in {"script", "foreignobject"}:
