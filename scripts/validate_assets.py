@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -62,8 +63,8 @@ def validate_svg(path: Path) -> list[str]:
         errors.append(f"{path}: viewBox is required")
     else:
         try:
-            values = [float(part) for part in re.split(r"[\\s,]+", view_box.strip())]
-            if len(values) != 4 or values[2] <= 0 or values[3] <= 0:
+            values = [float(part) for part in re.split(r"[\s,]+", view_box.strip())]
+            if len(values) != 4 or not all(math.isfinite(value) for value in values) or values[2] <= 0 or values[3] <= 0:
                 raise ValueError
         except ValueError:
             errors.append(f"{path}: viewBox must contain four numbers with positive width and height")
